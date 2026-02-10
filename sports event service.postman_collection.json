@@ -1,0 +1,99 @@
+{
+  "info": {
+    "_postman_id": "818cc3b9-ecc7-4518-9790-f2801bd039ef",
+    "name": "sports event service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "30436208",
+    "_collection_link": "https://go.postman.co/collection/30436208-818cc3b9-ecc7-4518-9790-f2801bd039ef?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Check live Events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/events/live",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "events",
+            "live"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mark Event live",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"eventId\": \"match-123\",\n    \"status\": \"live\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/events/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "events",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Mark Event not-live",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"eventId\": \"match-123\",\n    \"status\": \"not_live\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/events/status",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "events",
+            "status"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!-- ────────────────────────────────────────────────
+         Standard log pattern
+         Fields: timestamp | level | correlation_id | thread | logger | request_uri | message
+         ──────────────────────────────────────────────── -->
+    <property name="LOG_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%level] [corr_id=%X{correlationId:-N/A}] [thread=%thread] [logger=%logger{36}] [uri=%X{requestUri:-N/A}] - %msg%n"/>
+
+    <!-- Console appender with data-masking layout -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <layout class="com.example.sportsevent.config.MaskingPatternLayout">
+            <pattern>${LOG_PATTERN}</pattern>
+        </layout>
+    </appender>
+
+    <!-- Application-level logging -->
+    <logger name="com.example.sportsevent" level="DEBUG" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <!-- Spring Kafka logging -->
+    <logger name="org.springframework.kafka" level="INFO" additivity="false">
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <!-- Root logger -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>

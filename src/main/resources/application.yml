@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: sports-event-service
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      retries: 3
+      properties:
+        retry.backoff.ms: 1000
+
+app:
+  external-api:
+    base-url: ${EXTERNAL_API_URL:http://localhost:8080/mock/score}
+    timeout-ms: 5000
+  kafka:
+    topic: sports-events
+  scheduler:
+    poll-interval-ms: 10000
+  mock-api:
+    enabled: true
+
+
